@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <RootNamespace>StutterScope.Bridge</RootNamespace>
+    <AssemblyName>StutterScope.Bridge</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\StutterScope.Core\StutterScope.Core.fsproj" />
+    <ProjectReference Include="..\StutterScope.Probes\StutterScope.Probes.fsproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <!-- offline-friendly restores: audit needs network for vuln data (same as tiny11builder) -->
+    <NuGetAudit>false</NuGetAudit>
+    <Version>0.1.0</Version>
+    <Company>StutterScope</Company>
+    <Product>StutterScope</Product>
+    <RepositoryUrl>https://example.invalid/stutterscope</RepositoryUrl>
+  </PropertyGroup>
+</Project>

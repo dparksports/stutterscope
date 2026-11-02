@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StutterScope.App/StutterScope.App.csproj" />
+    <Project Path="src/StutterScope.Bridge/StutterScope.Bridge.csproj" />
+    <Project Path="src/StutterScope.Core/StutterScope.Core.fsproj" />
+    <Project Path="src/StutterScope.Probes/StutterScope.Probes.fsproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StutterScope.Core.Tests/StutterScope.Core.Tests.fsproj" />
+  </Folder>
+</Solution>

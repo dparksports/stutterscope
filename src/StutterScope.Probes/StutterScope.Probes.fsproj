@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <RootNamespace>StutterScope.Probes</RootNamespace>
+    <AssemblyName>StutterScope.Probes</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- null-aware interop noise from Win32/event-log edges; FS0009 = explicit-layout P/Invoke structs -->
+    <NoWarn>$(NoWarn);FS3261;FS0009</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Interop.fs" />
+    <Compile Include="CursorProbe.fs" />
+    <Compile Include="CounterProbe.fs" />
+    <Compile Include="CrashLoopProbe.fs" />
+    <Compile Include="PowerProbe.fs" />
+    <Compile Include="HygieneProbe.fs" />
+    <Compile Include="ProbeHost.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\StutterScope.Core\StutterScope.Core.fsproj" />
+    <PackageReference Include="System.Management" Version="10.0.13" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.13" />
+  </ItemGroup>
+</Project>

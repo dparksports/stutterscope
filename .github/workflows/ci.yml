@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore StutterScope.slnx
+      - name: Test (behavioral suite)
+        run: dotnet test StutterScope.slnx -c Release --no-restore --nologo
+
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build (zero warnings, warnings-as-errors)
+        run: dotnet build StutterScope.slnx -c Release --nologo
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore StutterScope.slnx
+      - name: Publish app (framework-dependent; WASDK self-contained)
+        run: dotnet publish src/StutterScope.App/StutterScope.App.csproj -c Release -r win-x64 --nologo -o publish
+      - name: Package + checksum
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath StutterScope-${{ github.ref_name }}-win-x64.zip
+          $h = (Get-FileHash "StutterScope-${{ github.ref_name }}-win-x64.zip" -Algorithm SHA256).Hash
+          "$h  StutterScope-${{ github.ref_name }}-win-x64.zip" | Out-File SHA256SUMS.txt -Encoding ascii
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" `
+            "StutterScope-$env:GITHUB_REF_NAME-win-x64.zip" `
+            "SHA256SUMS.txt" `
+            --title "StutterScope $env:GITHUB_REF_NAME" `
+            --notes "Framework-dependent build: requires the .NET 10 Desktop Runtime (x64). WindowsAppSDK runtime is bundled. Verify the zip with SHA256SUMS.txt before running - binaries are unsigned." `
+            --generate-notes
