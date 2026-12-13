@@ -100,3 +100,9 @@ Apache-2.0 (`LICENSE`). Third-party packages: `THIRDPARTY.md`. This project
 practices what the tiny11builder review preached: license on day one,
 warnings-as-errors, verify-after-mutate, and tests that assert behavior rather
 than mock theater.
+
+---
+
+Copyright © 2026 Dan Park.
+Released under the [Apache License 2.0](LICENSE).
+Made with ❤️ in California.

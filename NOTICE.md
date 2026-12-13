@@ -1,7 +1,7 @@
 # NOTICE
 
 StutterScope — pointer stutter diagnostics for Windows.
-Copyright 2026 the StutterScope authors.
+Copyright 2026 Dan Park.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
