@@ -4,11 +4,11 @@
 mouse-stutter investigation continuously instead of ad-hoc, correlates every
 signal, and generates an evidence-backed verdict automatically.
 
-Born from a manual investigation on 2026-11-01 (see
-`../autocommand1004/MOUSE-STUTTER-FINDINGS.md`) that diagnosed pointer stutter
-with four PowerShell scripts and human correlation. StutterScope automates that
-investigation: its first-run verdict reproduced all four manual findings from
-live data.
+Born from a manual investigation on 2026-11-01 that diagnosed pointer stutter
+with four PowerShell scripts and human correlation (the surviving PnP diag
+script ships here as `mouse-stutter-diag/pnp-diag.ps1`). StutterScope automates
+that investigation: its first-run verdict reproduced all four manual findings
+from live data.
 
 ## How it works
 
@@ -25,9 +25,10 @@ plus **ruled-out checks (negative evidence is first-class)**.
 | `PowerProbe` | USB selective suspend state (the classic after-idle stutter cause) | 60 s |
 | `HygieneProbe` | problem PnP devices (CfgMgr32), service states, install date / fresh-install flag, Defender signature age (WMI) | hourly |
 
-Correlation rules (weights): crash-loop 0.9 · DPC ≥15 % 0.95 / ≥5 % 0.8 ·
-CPU churn ≥50 % of total 0.7 · disk ≥80 % 0.6 · after-idle (>20 s) + selective
-suspend on 0.85. Fresh-install context is attached as a note. A check is only
+Correlation rules (weights): crash-loop 0.9 · single app crash 0.75 ·
+DPC ≥15 % 0.95 / ≥5 % 0.8 · CPU churn ≥50 % of total 0.7 · disk ≥80 % 0.6 ·
+after-idle (>20 s) + selective suspend on 0.85. Fresh-install context is
+attached as a note. A check is only
 claimed "ruled out" when its lane actually has data.
 
 ## Projects
@@ -72,7 +73,7 @@ that disable USB selective suspend), never applied automatically.
 ## Tests
 
 ```powershell
-dotnet test                                  # 29 behavioral tests, deterministic
+dotnet test                                  # 24 behavioral tests, deterministic
 $env:STUTTERSCOPE_LIVE = "1"                 # + live machine checks (real PDH,
 dotnet test --filter "FullyQualifiedName~LiveSmokeTests"   # event log, cursor, PnP)
 ```
